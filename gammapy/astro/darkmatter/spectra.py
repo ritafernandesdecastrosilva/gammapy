@@ -6,7 +6,7 @@ import astropy.units as u
 from astropy.table import Table
 from gammapy.maps import Map, MapAxis, RegionGeom
 from gammapy.modeling import Parameter
-from gammapy.modeling.models import SpectralModel, TemplateNDSpectralModel
+from gammapy.modeling.models  import SpectralModel, TemplateNDSpectralModel
 from gammapy.utils.scripts import make_path
 from gammapy.utils.table import table_map_columns
 import warnings
