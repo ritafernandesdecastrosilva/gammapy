@@ -1139,7 +1139,7 @@ def plot_exclusion_curve(results):
 # - **Yellow band (±2σ)**: the interval containing 95% of the
 #   realizations.
 #
-# **Why the bands look wider (in relative terms) at low mass**: the number
+# **Why the bands look wider (in relative terms) a t low mass**: the number
 # of background counts contributing to the relevant part of the spectrum
 # is smaller there, so Poisson fluctuations have a proportionally larger
 # effect on the fitted limit — the same reason the bands narrow towards
