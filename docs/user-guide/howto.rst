@@ -146,7 +146,7 @@ Please give feedback and suggest additions to this page!
     via a hypothesis test. You fit two models: one including the source or component and one without it. Then,
     compute the difference in the test statistic (TS) between the two fits to determine the
     significance or p-value. To obtain the test statistic, call
-    `~gammapy.modeling.Dataset.stat_sum` for the model corresponding to your two
+    `~gammapy.modeling.Datasets.stat_sum_likelihood` for the model corresponding to your two
     hypotheses (or take this value from the print output when running the fit), and
     take the difference. Note that in Gammapy, the fit statistic is defined as
     :math:`S = - 2 * log(L)` for likelihood :math:`L`, such that :math:`TS = S_0 - S_1`. See
@@ -424,3 +424,36 @@ Please give feedback and suggest additions to this page!
         # The new observation and the new events table can be serialised independently
         obs2.write("new_obs.fits.gz", overwrite=True)
         obs2.write("events.fits.gz", include_irfs=False, overwrite=True)
+
+
+.. dropdown:: Write and read Gammapy objects with ASDF
+    :name: dropdown-ASDF
+
+    Besides FITS, some Gammapy objects can be written to and read from files in
+    the `ASDF <https://www.asdf-format.org/en/latest/overview.html>`__ (Advanced Scientific Data Format) format.
+
+    ASDF is a hierarchically-structured, human-readable data format that
+    stores numerical data in binary blocks along with the YAML metadata in one file.
+    Objects are validated against YAML schemas on read and write. The format
+    also supports memory mapping and compression.
+
+    ASDF support requires the optional ``asdf`` and ``asdf-astropy`` packages.
+    They can be installed together with Gammapy using
+    ``pip install gammapy[asdf]``.
+
+    Gammapy registers its ASDF extension automatically when ``asdf`` is
+    installed, so users can use Gammapy's ASDF support without any manual setup.
+
+    Currently `~gammapy.datasets.MapDataset` and `~gammapy.modeling.models.Models` are serializable with ASDF.
+
+    **Example: write Models to ASDF and read them back**
+
+    .. testcode::
+
+        import asdf
+        from gammapy.modeling.models import Models, SkyModel
+        models = Models([SkyModel.create("pl", "point", name="source")])
+        with asdf.AsdfFile({"models": models}) as af:
+            af.write_to("models.asdf")
+        with asdf.open("models.asdf") as af:
+            models_reloaded = af["models"]
